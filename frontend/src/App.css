@@ -1,0 +1,1820 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   1. Tokens & base
+   ========================================================= */
+:root {
+  font-family: "Inter", system-ui, sans-serif;
+  color: #0f1115;
+  background: #f4f6f9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+
+  /* Colors */
+  --ink: #0f1115;
+  --ink-2: #4b5563;
+  --ink-3: #8a93a3;
+  --line: #e8ebf0;
+  --surface: #ffffff;
+  --soft: #f7f8fa;
+  --blue: #2563eb;
+  --blue-soft: #eaf1ff;
+  --red: #e5484d;
+  --green: #16a34a;
+
+  /* Radius, shadow, focus */
+  --r-lg: 18px;
+  --r-md: 12px;
+  --r-sm: 10px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px -6px rgba(16, 24, 40, 0.06);
+  --shadow-pop: 0 12px 32px -12px rgba(16, 24, 40, 0.16);
+  --focus: 0 0 0 4px rgba(37, 99, 235, 0.14);
+
+  /* Spacing: change these to re-space the whole app */
+  --section-gap: 24px;
+  /* between top-level sections */
+  --block-gap: 24px;
+  /* between blocks inside a panel */
+  --grid-gap: 20px;
+  /* between side-by-side cards */
+  --field-gap: 18px;
+  /* between form fields */
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #d5dae3 transparent;
+}
+
+::selection {
+  background: var(--blue-soft);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(70rem 40rem at 50% -10%, #ffffff 0%, #f4f6f9 60%) fixed;
+  color: var(--ink);
+  letter-spacing: -0.006em;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  letter-spacing: -0.025em;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+/* =========================================================
+   2. Sidebar
+   ========================================================= */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  width: 250px;
+  padding: 30px 19px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 58px;
+  padding: 0 7px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand strong,
+.brand span {
+  display: block;
+}
+
+.brand strong {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand span {
+  margin-top: 4px;
+  color: var(--ink-3);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.nav-heading,
+.eyebrow,
+.breadcrumb {
+  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.nav-heading,
+.eyebrow {
+  margin: 0;
+  font-size: 10px;
+}
+
+.nav-heading {
+  margin-bottom: 14px;
+  padding: 0 11px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-bottom: 7px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.nav-item>span:first-child {
+  flex: 0 0 22px;
+  width: 22px;
+  color: var(--blue);
+  font-size: 18px;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-item:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.nav-item:hover>span:first-child {
+  transform: scale(1.15);
+}
+
+.nav-item.active,
+.nav-item[aria-current="page"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -6px rgba(37, 99, 235, 0.55);
+}
+
+.nav-item.active>span:first-child,
+.nav-item[aria-current="page"]>span:first-child {
+  color: #fff;
+}
+
+.nav-item.active:hover {
+  background: #1d4ed8;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.nav-label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.nav-label strong {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.nav-label small {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0.78;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.coming-soon {
+  margin-left: auto;
+  color: #9db1a5;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 17px 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--blue);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.sidebar-bottom small {
+  display: block;
+  margin-top: 10px;
+  color: var(--blue);
+  font-size: 10px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  vertical-align: middle;
+}
+
+/* =========================================================
+   3. Main layout, top bar, intro
+   ========================================================= */
+.main-content {
+  width: calc(100% - 250px);
+  max-width: 1800px;
+  min-height: 100vh;
+  margin-left: 250px;
+  padding: 0 43px;
+}
+
+/* Top-level sections share one bottom margin */
+.summary-grid,
+.workspace-grid,
+.batch-section,
+.pareto-panel,
+.optimization-section,
+.cad-section {
+  margin-top: 0;
+  margin-bottom: var(--section-gap);
+}
+
+.main-content>section:last-of-type {
+  margin-bottom: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  margin: 0 0 28px;
+  padding: 16px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.breadcrumb {
+  font-size: 11px;
+}
+
+.breadcrumb strong {
+  color: #34463b;
+  font-weight: 600;
+}
+
+/* Pill tags */
+.model-tag,
+.cad-file-badge {
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.model-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+.model-tag>span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.page-intro {
+  padding: 34px 0 26px;
+}
+
+.page-intro h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   4. Shared components: cards, panels, forms
+   ========================================================= */
+.panel,
+.summary-card,
+.result-panel,
+.info-panel,
+.mix-panel,
+.pareto-panel,
+.cad-detail-card,
+.cad-metric {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.summary-card:hover,
+.cad-metric:hover,
+.cad-detail-card:hover {
+  border-color: #dde2ea;
+  box-shadow: var(--shadow-pop);
+  transform: translateY(-2px);
+}
+
+.panel,
+.summary-card,
+.result-panel {
+  animation: fade-up 0.45s ease both;
+}
+
+/* Only the start state is set so hover transforms still work afterwards */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.panel h2 {
+  margin: 8px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+}
+
+.panel-description {
+  margin: 10px 0 24px;
+  color: var(--ink-2);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.reset-button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+
+.reset-button:hover {
+  border-color: #dde2ea;
+  background: var(--soft);
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--field-gap) 14px;
+}
+
+.field {
+  display: block;
+  min-width: 0;
+}
+
+.field>span {
+  display: block;
+  margin-bottom: 8px;
+  color: #435448;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* One shared look for every text control */
+.input-wrap,
+.field select,
+.field textarea,
+.panel select,
+.panel textarea {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--soft);
+  color: var(--ink);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.input-wrap:focus-within,
+.field select:focus,
+.field textarea:focus,
+.panel select:focus,
+.panel textarea:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: var(--focus);
+  outline: none;
+}
+
+/* The wrapper draws the box; the input inside stays borderless */
+.input-wrap {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 42px;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+}
+
+.input-wrap small {
+  flex-shrink: 0;
+  padding: 0 9px 0 2px;
+  color: #929d94;
+  font-size: 9px;
+}
+
+.panel select,
+.panel textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.panel select {
+  min-height: 46px;
+  cursor: pointer;
+}
+
+.panel textarea {
+  height: 58px;
+  min-height: 58px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.panel textarea::placeholder {
+  color: #8a9690;
+  font-size: 13px;
+  opacity: 1;
+}
+
+/* Buttons: black primary, white secondary (.reset-button) */
+.predict-button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 27px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.2);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.predict-button:hover:not(:disabled) {
+  background: #23262d;
+  box-shadow: 0 8px 18px -8px rgba(16, 24, 40, 0.5);
+  transform: translateY(-1px);
+}
+
+.predict-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.predict-button:disabled {
+  cursor: wait;
+  opacity: 0.45;
+}
+
+.form-footnote {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 9px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.metric-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 10px;
+}
+
+.metric-row span {
+  color: #79857c;
+}
+
+.metric-row strong {
+  color: #304b39;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   5. Summary cards
+   ========================================================= */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 111px;
+  padding: 19px 21px;
+}
+
+.summary-label {
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.summary-card strong {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+.summary-foot {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   6. Main workspace: inputs, radar chart, results
+   ========================================================= */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.mix-panel,
+.radar-column,
+.right-column {
+  min-width: 0;
+}
+
+.radar-column>* {
+  position: sticky;
+  top: 20px;
+}
+
+.right-column {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+.result-panel {
+  min-height: 290px;
+}
+
+.result-panel h2 {
+  margin-bottom: 22px;
+}
+
+.empty-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 6px 10px;
+  text-align: center;
+}
+
+.result-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 15px;
+  border: 1px solid #d7e7d9;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.empty-result strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-result p {
+  max-width: 235px;
+  margin: 9px 0 0;
+  color: #819084;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.result-content {
+  padding: 7px 0 0;
+}
+
+.strength-value {
+  color: var(--ink);
+  font-size: clamp(38px, 4vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.strength-value span {
+  margin-left: 8px;
+  color: #62826b;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.result-status {
+  margin-top: 15px;
+  color: #4e765b;
+  font-size: 10px;
+}
+
+.result-note {
+  margin-top: 17px;
+  color: var(--ink-2);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.error-message {
+  margin-top: 15px;
+  padding: 11px;
+  border: 1px solid #fbd5d6;
+  border-radius: var(--r-md);
+  background: #fff5f5;
+  color: #b4262b;
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-panel h3 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  line-height: 1.5;
+}
+
+.info-panel>p:not(.eyebrow):not(.disclaimer) {
+  margin: 0;
+  color: #7c887f;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.info-divider {
+  height: 1px;
+  margin: 4px 0;
+  background: #e9ede9;
+}
+
+.disclaimer {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid #e9ede9;
+  color: #8c968e;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+/* =========================================================
+   7. Quality control (batch)
+   ========================================================= */
+.batch-section>.panel-heading {
+  margin-bottom: 16px;
+}
+
+.batch-section>.panel-description {
+  margin: 0 0 22px;
+}
+
+.batch-section form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+}
+
+.batch-section form .predict-button {
+  margin-top: 0;
+}
+
+.batch-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.batch-material {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e6ebe6;
+  border-radius: 10px;
+  background: #fbfcfb;
+}
+
+.batch-material h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.batch-material .field {
+  margin: 0;
+}
+
+.batch-material .field>span {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.batch-results {
+  margin-top: var(--block-gap);
+}
+
+.batch-result-heading {
+  margin-bottom: 18px;
+}
+
+.batch-result-heading h3 {
+  margin: 8px 0 0;
+}
+
+.batch-pass,
+.batch-fail {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.batch-pass {
+  background: #eafaf0;
+  color: var(--green);
+}
+
+.batch-fail {
+  background: #fdeeee;
+  color: var(--red);
+}
+
+/* Tables (batch + CAD) */
+.batch-table-wrapper,
+.cad-table-wrap {
+  margin-top: var(--block-gap);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: auto;
+}
+
+.batch-table-wrapper {
+  width: 100%;
+}
+
+.cad-table-wrap {
+  background: #fff;
+}
+
+.batch-table th,
+.cad-table th {
+  background: var(--soft);
+  color: var(--ink-3);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.batch-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+.batch-table th,
+.batch-table td {
+  padding: 14px 22px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.batch-table th {
+  padding-bottom: 16px;
+}
+
+.batch-table th:first-child,
+.batch-table td:first-child {
+  padding-left: 16px;
+}
+
+.batch-table th:last-child,
+.batch-table td:last-child {
+  padding-right: 16px;
+}
+
+.batch-table tbody tr:hover,
+.cad-table tbody tr:hover td {
+  background: #fafbfc;
+}
+
+/* =========================================================
+   8. Pareto optimization chart
+   ========================================================= */
+.pareto-chart {
+  width: 100%;
+  min-width: 0;
+  height: 360px;
+}
+
+.pareto-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+  color: #435448;
+  text-align: center;
+}
+
+.pareto-empty strong {
+  font-size: 13px;
+}
+
+.pareto-empty p {
+  margin: 0;
+  color: #879188;
+  font-size: 11px;
+}
+
+.pareto-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  color: #879188;
+  font-size: 10px;
+}
+
+.pareto-selection {
+  margin-top: var(--block-gap);
+  padding-top: 18px;
+  border-top: 1px solid #e6ebe6;
+}
+
+.pareto-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.pareto-metrics>div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pareto-metrics span {
+  color: #879188;
+  font-size: 10px;
+}
+
+.pareto-metrics strong {
+  color: #245d40;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   9. Optimization form
+   ========================================================= */
+.optimization-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--field-gap) 24px;
+  margin: var(--block-gap) 0;
+}
+
+.optimization-section .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.optimization-section .field>span {
+  margin-bottom: 0;
+  color: #34463e;
+  font-size: 13px;
+}
+
+/* Taller controls here; borders, colors and focus come from the shared rules */
+.optimization-section .input-wrap,
+.optimization-section .field select {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+
+.optimization-section .input-wrap input {
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.optimization-section .field select {
+  padding: 0 36px 0 14px;
+  font-size: 14px;
+}
+
+.optimization-section .predict-button {
+  margin-top: 4px;
+}
+
+.optimization-results {
+  margin-top: var(--block-gap);
+}
+
+.optimization-result-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   10. CAD drawing analysis
+   ========================================================= */
+.cad-file-badge {
+  flex-shrink: 0;
+  padding: 7px 9px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.cad-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--field-gap);
+}
+
+.cad-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 135px;
+  padding: 18px;
+  border: 1.5px dashed #d5dae3;
+  border-radius: var(--r-lg);
+  background: var(--soft);
+  color: #2563eb;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.cad-upload:hover {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.cad-upload-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--blue);
+  font-size: 20px;
+}
+
+.cad-upload strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cad-upload small {
+  color: #839188;
+  font-size: 10px;
+}
+
+.cad-upload input {
+  max-width: 100%;
+  font-size: 10px;
+}
+
+.cad-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* These selects sit inside an .input-wrap, which draws the box */
+.cad-settings-grid select {
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.cad-results {
+  margin-top: var(--block-gap);
+  color: #26372d;
+}
+
+.cad-result-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.cad-result-heading h3,
+.cad-materials-section h3 {
+  color: #203b2d;
+}
+
+.cad-result-heading h3 {
+  margin: 7px 0 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.cad-result-heading>span {
+  color: #748579;
+  font-size: 10px;
+}
+
+.cad-materials-section .panel-description {
+  color: #748579;
+}
+
+.cad-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cad-metric {
+  min-width: 0;
+  padding: 16px;
+}
+
+.cad-metric span,
+.cad-metric small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cad-metric span {
+  color: #697a6e;
+}
+
+.cad-metric strong {
+  display: block;
+  margin-top: 8px;
+  color: #245b3a;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.cad-metric small {
+  margin-top: 4px;
+  color: #849187;
+}
+
+.cad-table-wrap h3,
+.cad-annotations h3,
+.cad-detail-card h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.cad-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.cad-table th,
+.cad-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.cad-table td {
+  background: #fff;
+  color: #29382e;
+  font-size: 13px;
+}
+
+.cad-table th:last-child,
+.cad-table td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Expandable technical details */
+.cad-technical-details {
+  border-top: 1px solid #e1e9e2;
+}
+
+.cad-detail-accordion {
+  border: 0;
+  border-bottom: 1px solid #e1e9e2;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cad-detail-accordion summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 4px;
+  background: transparent;
+  color: #304b38;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.cad-detail-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.cad-detail-accordion summary::before {
+  content: "›";
+  display: inline-block;
+  color: #568365;
+  font-size: 21px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.cad-detail-accordion[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.cad-detail-accordion summary:hover {
+  background: #f7faf7;
+}
+
+.cad-accordion-content {
+  padding: 8px 12px 16px 24px;
+  color: #536458;
+}
+
+.cad-accordion-content .metric-row {
+  border-bottom-color: #edf1ed;
+}
+
+.cad-accordion-content .metric-row strong {
+  color: #304b38;
+}
+
+.cad-accordion-content p,
+.cad-accordion-content li {
+  color: #536458;
+}
+
+/* Older card-style details (kept in case the markup still uses them) */
+.cad-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  margin-top: var(--block-gap);
+}
+
+.cad-detail-card {
+  min-width: 0;
+  padding: 16px;
+}
+
+.cad-detail-card .metric-row {
+  gap: 8px;
+}
+
+.cad-detail-card .metric-row span {
+  overflow-wrap: anywhere;
+}
+
+.cad-annotations {
+  margin-top: var(--block-gap);
+}
+
+.cad-annotations ul,
+.cad-warnings ul {
+  margin: 0;
+  padding-left: 19px;
+  color: #748177;
+  font-size: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.cad-warnings {
+  margin-top: var(--block-gap);
+  padding: 14px 16px;
+  border: 1px solid #f0dfb8;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #765821;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.cad-warnings>strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cad-warnings p {
+  margin: 9px 0 0;
+  color: #806b48;
+}
+
+/* =========================================================
+   11. Footer
+   ========================================================= */
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 28px 0 23px;
+  color: #89948c;
+  font-size: 9px;
+  line-height: 1.7;
+}
+
+.footer-separator {
+  margin: 0 5px;
+  color: #c0c9c1;
+}
+
+/* =========================================================
+   12. Recharts (radar + tooltip)
+   ========================================================= */
+:is(.radar-column, .radar-panel) .recharts-polar-grid-angle line,
+:is(.radar-column, .radar-panel) .recharts-polar-grid-concentric path {
+  stroke: #dde3eb !important;
+  stroke-width: 1px !important;
+}
+
+:is(.radar-column, .radar-panel) .recharts-polar-angle-axis line,
+:is(.radar-column, .radar-panel) .recharts-polar-angle-axis path,
+:is(.radar-column, .radar-panel) .recharts-polar-radius-axis line,
+:is(.radar-column, .radar-panel) .recharts-polar-radius-axis path {
+  stroke: #b8c2cf !important;
+  stroke-width: 1px !important;
+}
+
+:is(.radar-column, .radar-panel) .recharts-radar-polygon,
+:is(.radar-column, .radar-panel) .recharts-radar-polygon path {
+  fill: #4385f5 !important;
+  fill-opacity: 0.18 !important;
+  stroke: #4385f5 !important;
+  stroke-width: 2px !important;
+}
+
+:is(.radar-column, .radar-panel) .recharts-radar-dot circle,
+:is(.radar-column, .radar-panel) .recharts-dot {
+  fill: var(--surface) !important;
+  stroke: var(--blue) !important;
+}
+
+:is(.radar-column, .radar-panel) .recharts-polar-angle-axis-tick text,
+:is(.radar-column, .radar-panel) .recharts-polar-radius-axis-tick text {
+  fill: #586579 !important;
+  font-size: 11px !important;
+}
+
+.recharts-tooltip-item {
+  color: var(--blue) !important;
+}
+
+/* =========================================================
+   13. Reduced motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+  .panel,
+  .summary-card,
+  .result-panel {
+    animation: none;
+  }
+
+  .nav-item,
+  .nav-item>span:first-child {
+    transition: none;
+  }
+
+  .nav-item:hover>span:first-child,
+  .summary-card:hover,
+  .cad-metric:hover,
+  .cad-detail-card:hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   14. Responsive (widest first, all breakpoints live here)
+   ========================================================= */
+@media (min-width: 1500px) {
+  .main-content {
+    padding-right: 60px;
+    padding-left: 60px;
+  }
+
+  .panel {
+    padding: 29px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 215px;
+  }
+
+  .main-content {
+    width: calc(100% - 215px);
+    margin-left: 215px;
+    padding-right: 25px;
+    padding-left: 25px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .right-column {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .radar-column>* {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+
+  .workspace-grid,
+  .right-column,
+  .batch-input-grid,
+  .cad-settings-grid,
+  .cad-metrics-grid,
+  .cad-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .right-column {
+    grid-column: auto;
+  }
+
+  .info-panel .metric-row {
+    align-items: flex-start;
+  }
+
+  .cad-result-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --section-gap: 18px;
+    --block-gap: 18px;
+    --grid-gap: 14px;
+    --field-gap: 16px;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    min-height: auto;
+    padding: 17px 19px;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .nav-heading,
+  .nav-item,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 17px;
+  }
+
+  .topbar {
+    min-height: 60px;
+  }
+
+  .model-tag {
+    font-size: 8px;
+  }
+
+  .page-intro {
+    padding-top: 26px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    min-height: 95px;
+  }
+
+  .panel {
+    padding: 19px;
+  }
+
+  .fields-grid {
+    gap: var(--field-gap) 10px;
+  }
+
+  .optimization-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pareto-chart {
+    height: 310px;
+  }
+
+  .pareto-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .cad-metric {
+    padding: 13px;
+  }
+
+  .cad-table th,
+  .cad-table td {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .breadcrumb {
+    font-size: 10px;
+  }
+}
+
+.radar-panel {
+  overflow: visible !important;
+  min-width: 0;
+}
+
+.radar-panel .recharts-responsive-container {
+  overflow: visible;
+}
+
+.radar-panel .recharts-responsive-container {
+  margin-top: -25px;
+}
+
+/* Blue theme for CAD results and optimization */
+:root {
+  --green: #2563eb;
+  --primary: #2563eb;
+  --accent: #3b82f6;
+}
+
+/* Result headings and highlighted values */
+.cad-section strong,
+.optimization-section strong {
+  color: #2563eb;
+}
+
+/* Optimization section headings and labels */
+.optimization-section .eyebrow {
+  color: #2563eb;
+}
+
+/* Highlighted result cards */
+.cad-section .result-card,
+.cad-section .metric-card,
+.optimization-section .result-card,
+.optimization-section .metric-card {
+  border-color: #bfdbfe;
+}
+
+/* Blue buttons in CAD and optimization */
+.cad-section button,
+.optimization-section button {
+  border-color: #2563eb;
+}
+
+.cad-section button:hover,
+.optimization-section button:hover {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.cad-section h3 {
+  color: #2563eb !important;
+}
+
+.cad-section p {
+  color: #64748b;
+}
+
+.cad-section .panel-description {
+  color: #64748b !important;
+}
+
+/* CAD result accordion arrows */
+.cad-section summary {
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.cad-section summary:hover {
+  color: #2563eb;
+}
+
+/* Arrow/icon color */
+.cad-section summary svg {
+  color: #2563eb;
+  stroke: #2563eb;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cad-section summary:hover svg {
+  color: #2563eb;
+  stroke: #2563eb;
+}
+
+/* Expanded section indicator */
+.cad-section details[open] summary {
+  color: #2563eb;
+}
+
+/* COST AND CO2 IMPACT COMPARISON */
+
+.impact-comparison {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.impact-card {
+  padding: 20px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: var(--card-background, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.impact-card span,
+.impact-summary span {
+  font-size: 13px;
+  color: var(--text-secondary, #64748b);
+}
+
+.impact-card strong {
+  font-size: 23px;
+  color: var(--text-primary, #172033);
+  overflow-wrap: anywhere;
+}
+
+.impact-card small {
+  font-size: 12px;
+  color: var(--text-secondary, #64748b);
+}
+
+.impact-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.impact-summary > div {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--card-background, #f8fafc);
+  border: 1px solid var(--border-color, #e5e7eb);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.impact-summary strong {
+  font-size: 20px;
+  color: var(--text-primary, #172033);
+}
+
+@media (max-width: 900px) {
+  .impact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .impact-grid,
+  .impact-summary {
+    grid-template-columns: 1fr;
+  }
+}
